@@ -36,7 +36,7 @@
     { "@type": "Person", "name": "Natália Carneiro", "jobTitle": "Jornalista e estrategista de comunicação e marketing", "telephone": "+5521964970712" },
     { "@type": "Person", "name": "Leandra Novaes", "jobTitle": "Social media e especialista em marketing digital", "telephone": "+5521970472718" }
   ],
-  "knowsAbout": ["Social media", "Estratégia digital", "Marketing de conteúdo", "Tráfego pago", "SEO", "E-mail marketing e CRM", "Assessoria de imprensa"],
+  "knowsAbout": ["Social media", "Estratégia digital", "Marketing de conteúdo", "Tráfego pago", "SEO", "E-mail marketing e CRM", "Assessoria de imprensa", "Criação de sites", "Landing pages"],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Planos de social media",
@@ -215,6 +215,22 @@
   .plan.featured li::before{color:var(--red-on-dark)}
   .plan.featured .goal{background:rgba(255,255,255,.08)}
   .plan.featured .goal b{color:var(--red-on-dark)}
+  /* sites e landing pages: mesmos cartões dos planos, em 3 colunas */
+  .webplans{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .webplans .plan .for{min-height:0}
+  .combo{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);padding:28px 32px}
+  .combo h3{margin:0 0 6px;font-size:22px;font-weight:800;color:var(--navy);line-height:1.25}
+  .combo h3 span{color:var(--red)}
+  .combo .sub{margin:0 0 20px;font-size:15px}
+  .tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tiers li{background:var(--surface-warm);padding:18px 20px;line-height:1.45}
+  .tiers li small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+  .tiers li b{display:block;font-size:20px;font-weight:800;color:var(--navy)}
+  .tiers li span{font-size:14px;color:var(--ink-strong)}
+  .tiers li.top{background:var(--navy)}
+  .tiers li.top small{color:var(--red-on-dark)}
+  .tiers li.top b,.tiers li.top span{color:var(--on-dark)}
+  .combo .rules{margin:16px 0 0;font-size:13px}
   .flag{position:absolute;top:-13px;left:24px;background:var(--red);color:var(--on-dark);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px}
   .plan-note{font-size:13px;margin:20px 0 0}
   .motto{margin:40px 0 0;font-size:18px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:14px}
@@ -336,6 +352,11 @@
     .person img,.duo img{break-inside:avoid}
     .service,.plan{border:1px solid #ccc;padding:7pt}
     .plans{display:grid;grid-template-columns:repeat(4,1fr) !important;gap:6pt;break-inside:avoid}
+    .plans.webplans{grid-template-columns:repeat(3,1fr) !important}
+    .combo{padding:8pt;break-inside:avoid}
+    .tiers{grid-template-columns:repeat(3,1fr) !important;gap:6pt}
+    .tiers li.top{background:#f4f1ed}
+    .tiers li.top b,.tiers li.top span{color:#000}
     .plan{padding:7pt !important;font-size:8.5pt !important}
     .plan h3{font-size:13pt;margin-bottom:6pt}
     .plan .price{font-size:14pt;margin-bottom:6pt}
@@ -370,6 +391,7 @@
   @media (max-width:1080px){
     .steps{grid-template-columns:repeat(4,1fr);row-gap:32px}
     .plans{grid-template-columns:repeat(2,1fr);row-gap:28px}
+    .plans.webplans{grid-template-columns:1fr}
     .extras{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:960px){
@@ -401,7 +423,8 @@
     .duo::before{right:-16px}
     .duo .caption p{font-size:17px}
     .duo figcaption{font-size:12px;padding:8px 10px}
-    .qs,.asks,.extras,.plans,.people{grid-template-columns:1fr}
+    .qs,.asks,.extras,.plans,.people,.tiers{grid-template-columns:1fr}
+    .combo{padding:22px 18px}
     .steps{grid-template-columns:1fr 1fr}
     .person{grid-template-columns:112px 1fr;gap:18px}
     .service{padding:26px}
@@ -421,6 +444,7 @@
       <a href="#quem-somos">Quem somos</a>
       <a href="#processo">Como trabalhamos</a>
       <a href="#planos">Planos</a>
+      <a href="#sites">Sites</a>
     </nav>
     <a class="btn btn-navy" href="#contato">Vamos conversar</a>
   </div>
@@ -456,7 +480,8 @@
     <span>Estratégia digital</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 20"><path d="M2 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
     <span>Marketing de conteúdo</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 20"><path d="M2 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
     <span>Tráfego pago</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 20"><path d="M2 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
-    <span>Assessoria de imprensa</span>
+    <span>Assessoria de imprensa</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 20"><path d="M2 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+    <span>Sites e landing pages</span>
   </div>
 </div>
 
@@ -663,8 +688,66 @@
   </div>
 </section>
 
+<!-- SITES E LANDING PAGES -->
+<!-- Preços de lançamento (out/2026). Revisar depois de 3 ou 4 sites entregues. -->
+<section id="sites" class="warm">
+  <div class="bar" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Sites e landing pages</p>
+        <h2 class="h2">Sua estratégia precisa <span>de um endereço próprio.</span></h2>
+      </div>
+      <p class="lead">Páginas rápidas, bonitas no celular e pensadas para converter: o destino certo para o seu conteúdo e os seus anúncios.</p>
+    </div>
+    <div class="plans webplans">
+      <article class="plan featured reveal">
+        <span class="flag">Para campanhas</span>
+        <p class="kicker">Uma oferta, uma ação</p>
+        <h3>Landing page</h3>
+        <span class="from">a partir de</span>
+        <p class="price">R$ 900 <small>pagamento único</small></p>
+        <p class="for">Página única focada em um produto, serviço ou campanha, feita para transformar visita em contato.</p>
+        <ul><li>Página única focada em conversão</li><li>Textos estratégicos</li><li>Botão de WhatsApp e formulário</li><li>Adaptada para celular</li><li>Pronta para receber anúncios</li><li>Publicação no seu domínio</li></ul>
+        <p class="goal"><b>Ideal para:</b> lançamentos, campanhas de tráfego pago e captação de contatos.</p>
+        <a class="btn btn-light" data-servico="criação de landing page" href="#contato">Quero uma landing page</a>
+      </article>
+      <article class="plan reveal">
+        <p class="kicker">A casa da sua marca</p>
+        <h3>Site institucional</h3>
+        <span class="from">a partir de</span>
+        <p class="price">R$ 1.800 <small>pagamento único</small></p>
+        <p class="for">Site completo para apresentar a empresa, os serviços e os diferenciais, e facilitar o contato.</p>
+        <ul><li>Seções de apresentação, serviços e contato</li><li>Identidade visual da marca</li><li>Adaptado para celular</li><li>Botão de WhatsApp e formulário</li><li>Otimização básica para o Google (SEO)</li><li>Publicação no seu domínio</li></ul>
+        <p class="goal"><b>Ideal para:</b> empresas que querem passar credibilidade e ser encontradas.</p>
+        <a class="btn btn-outline" data-servico="criação de site" href="#contato">Quero um site</a>
+      </article>
+      <article class="plan reveal">
+        <p class="kicker">Seu site sempre em dia</p>
+        <h3>Manutenção</h3>
+        <p class="price">R$ 150 <small>/ mês</small></p>
+        <p class="for">Acompanhamento contínuo para o site ou a landing page continuar no ar, seguro e atualizado.</p>
+        <ul><li>Atualização de textos e imagens</li><li>Pequenos ajustes de layout</li><li>Monitoramento do site no ar</li><li>Suporte via WhatsApp</li></ul>
+        <p class="goal"><b>Ideal para:</b> quem não quer se preocupar com a parte técnica.</p>
+        <a class="btn btn-outline" data-servico="manutenção de site" href="#contato">Quero manutenção</a>
+      </article>
+    </div>
+    <p class="plan-note">Domínio e hospedagem são contratados à parte, em nome da sua empresa. Não inclui loja virtual nem sistemas.</p>
+    <div class="combo reveal">
+      <h3>Feche um plano de social media e <span>ganhe desconto no site.</span></h3>
+      <p class="sub">Quanto mais completo o plano, maior o benefício.</p>
+      <ul class="tiers">
+        <li><small>Plano Estratégico</small><b>30% off</b><span>na landing page ou no site</span></li>
+        <li><small>Plano Performance</small><b>50% off</b><span>na landing page ou no site + manutenção grátis</span></li>
+        <li class="top"><small>Plano 360º</small><b>Landing page grátis</b><span>+ manutenção grátis</span></li>
+      </ul>
+      <p class="rules">Válido na contratação do plano com permanência mínima de 3 meses. A manutenção fica grátis enquanto o plano estiver ativo. O Plano Essencial não entra na promoção.</p>
+    </div>
+  </div>
+</section>
+
 <!-- POR QUE -->
-<section class="warm">
+<section>
   <div class="bar" aria-hidden="true"></div>
   <div class="wrap why">
     <div>
@@ -711,7 +794,11 @@
       </details>
       <details>
         <summary>E se eu precisar de algo que não está nos planos? <span class="plus" aria-hidden="true">+</span></summary>
-        <div class="answer"><p>Os planos cobrem social media. Assessoria de imprensa, estratégia digital, tráfego pago, campanhas, SEO, e-mail marketing, CRM, copywriting e consultoria podem ser contratados como serviços complementares, de acordo com os objetivos do negócio.</p></div>
+        <div class="answer"><p>Os planos cobrem social media. Sites, landing pages, assessoria de imprensa, estratégia digital, tráfego pago, campanhas, SEO, e-mail marketing, CRM, copywriting e consultoria podem ser contratados como serviços complementares, de acordo com os objetivos do negócio.</p></div>
+      </details>
+      <details>
+        <summary>Tenho desconto no site se fechar um plano? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="answer"><p>Sim. No Plano Estratégico, 30% off na landing page ou no site. No Performance, 50% off e manutenção grátis. No 360º, a landing page sai de graça, também com manutenção grátis. Vale para planos com permanência mínima de 3 meses.</p></div>
       </details>
       <!--
         SUGESTÕES DE PERGUNTAS PARA A NLC RESPONDER (descomente depois de definir a resposta,
@@ -773,6 +860,7 @@
           <option>Plano Estratégico</option>
           <option>Plano Performance</option>
           <option>Plano 360º</option>
+          <option>Site ou landing page</option>
           <option>Serviço complementar (imprensa, tráfego, SEO…)</option>
         </select>
       </div>
@@ -791,7 +879,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="privacy">Nada é armazenado aqui: o formulário só monta a mensagem e abre o WhatsApp.</p>
     </form>
-    <p class="services-line">Social media · Estratégia digital · Marketing digital · Tráfego pago · Assessoria de imprensa</p>
+    <p class="services-line">Social media · Estratégia digital · Marketing digital · Tráfego pago · Assessoria de imprensa · Sites</p>
   </div>
 </section>
 </main>
@@ -823,11 +911,15 @@
     var plano = '';
     function sync(){
       document.querySelectorAll('[data-wa]').forEach(function(a){
-        var m = 'Olá, ' + a.getAttribute('data-nome') + '! Conheci a NLC' + (plano ? ' e tenho interesse no Plano ' + plano : '') + '. Podemos conversar sobre o meu negócio?';
+        var m = 'Olá, ' + a.getAttribute('data-nome') + '! Conheci a NLC' + (plano ? ' e tenho interesse ' + plano : '') + '. Podemos conversar sobre o meu negócio?';
         a.href = 'https://wa.me/' + a.getAttribute('data-wa') + '?text=' + encodeURIComponent(m);
       });
     }
-    document.querySelectorAll('[data-plano]').forEach(function(b){ b.addEventListener('click', function(){ plano = b.getAttribute('data-plano'); sync(); }); });
+    document.querySelectorAll('[data-plano]').forEach(function(b){ b.addEventListener('click', function(){ plano = 'no Plano ' + b.getAttribute('data-plano'); sync(); }); });
+    document.querySelectorAll('[data-servico]').forEach(function(b){ b.addEventListener('click', function(){
+      plano = 'em ' + b.getAttribute('data-servico'); sync();
+      var sel = document.getElementById('f-interesse'); if (sel) sel.value = 'Site ou landing page';
+    }); });
     sync();
     // formulário: monta a mensagem e abre o WhatsApp da pessoa escolhida
     var form = document.getElementById('briefing');
