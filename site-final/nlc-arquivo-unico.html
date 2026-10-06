@@ -218,19 +218,6 @@
   /* sites e landing pages: mesmos cartões dos planos, em 3 colunas */
   .webplans{grid-template-columns:repeat(3,minmax(0,1fr))}
   .webplans .plan .for{min-height:0}
-  .combo{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);padding:28px 32px}
-  .combo h3{margin:0 0 6px;font-size:22px;font-weight:800;color:var(--navy);line-height:1.25}
-  .combo h3 span{color:var(--red)}
-  .combo .sub{margin:0 0 20px;font-size:15px}
-  .tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .tiers li{background:var(--surface-warm);padding:18px 20px;line-height:1.45}
-  .tiers li small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
-  .tiers li b{display:block;font-size:20px;font-weight:800;color:var(--navy)}
-  .tiers li span{font-size:14px;color:var(--ink-strong)}
-  .tiers li.top{background:var(--navy)}
-  .tiers li.top small{color:var(--red-on-dark)}
-  .tiers li.top b,.tiers li.top span{color:var(--on-dark)}
-  .combo .rules{margin:16px 0 0;font-size:13px}
   .flag{position:absolute;top:-13px;left:24px;background:var(--red);color:var(--on-dark);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px}
   .plan-note{font-size:13px;margin:20px 0 0}
   .motto{margin:40px 0 0;font-size:18px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:14px}
@@ -353,10 +340,6 @@
     .service,.plan{border:1px solid #ccc;padding:7pt}
     .plans{display:grid;grid-template-columns:repeat(4,1fr) !important;gap:6pt;break-inside:avoid}
     .plans.webplans{grid-template-columns:repeat(3,1fr) !important}
-    .combo{padding:8pt;break-inside:avoid}
-    .tiers{grid-template-columns:repeat(3,1fr) !important;gap:6pt}
-    .tiers li.top{background:#f4f1ed}
-    .tiers li.top b,.tiers li.top span{color:#000}
     .plan{padding:7pt !important;font-size:8.5pt !important}
     .plan h3{font-size:13pt;margin-bottom:6pt}
     .plan .price{font-size:14pt;margin-bottom:6pt}
@@ -423,8 +406,7 @@
     .duo::before{right:-16px}
     .duo .caption p{font-size:17px}
     .duo figcaption{font-size:12px;padding:8px 10px}
-    .qs,.asks,.extras,.plans,.people,.tiers{grid-template-columns:1fr}
-    .combo{padding:22px 18px}
+    .qs,.asks,.extras,.plans,.people{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
     .person{grid-template-columns:112px 1fr;gap:18px}
     .service{padding:26px}
@@ -733,16 +715,6 @@
       </article>
     </div>
     <p class="plan-note">Domínio e hospedagem são contratados à parte, em nome da sua empresa. Não inclui loja virtual nem sistemas.</p>
-    <div class="combo reveal">
-      <h3>Feche um plano de social media e <span>ganhe desconto no site.</span></h3>
-      <p class="sub">Quanto mais completo o plano, maior o benefício.</p>
-      <ul class="tiers">
-        <li><small>Plano Estratégico</small><b>30% off</b><span>na landing page ou no site</span></li>
-        <li><small>Plano Performance</small><b>50% off</b><span>na landing page ou no site + manutenção grátis</span></li>
-        <li class="top"><small>Plano 360º</small><b>Landing page grátis</b><span>+ manutenção grátis</span></li>
-      </ul>
-      <p class="rules">Válido na contratação do plano com permanência mínima de 3 meses. A manutenção fica grátis enquanto o plano estiver ativo. O Plano Essencial não entra na promoção.</p>
-    </div>
   </div>
 </section>
 
@@ -795,10 +767,6 @@
       <details>
         <summary>E se eu precisar de algo que não está nos planos? <span class="plus" aria-hidden="true">+</span></summary>
         <div class="answer"><p>Os planos cobrem social media. Sites, landing pages, assessoria de imprensa, estratégia digital, tráfego pago, campanhas, SEO, e-mail marketing, CRM, copywriting e consultoria podem ser contratados como serviços complementares, de acordo com os objetivos do negócio.</p></div>
-      </details>
-      <details>
-        <summary>Tenho desconto no site se fechar um plano? <span class="plus" aria-hidden="true">+</span></summary>
-        <div class="answer"><p>Sim. No Plano Estratégico, 30% off na landing page ou no site. No Performance, 50% off e manutenção grátis. No 360º, a landing page sai de graça, também com manutenção grátis. Vale para planos com permanência mínima de 3 meses.</p></div>
       </details>
       <!--
         SUGESTÕES DE PERGUNTAS PARA A NLC RESPONDER (descomente depois de definir a resposta,
