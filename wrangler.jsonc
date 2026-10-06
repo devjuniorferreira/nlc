@@ -1,7 +1,7 @@
 // Publicação no Cloudflare: serve a pasta site-final como site estático.
 // O "name" precisa ser igual ao nome do projeto criado no painel do Cloudflare.
 {
-  "name": "nlc",
+  "name": "nlc-comunicacao",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./site-final"
