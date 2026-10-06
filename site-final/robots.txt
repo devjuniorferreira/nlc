@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Troque "seudominio.com.br" pelo endereço real depois de publicar.
+Sitemap: https://seudominio.com.br/sitemap.xml
