@@ -218,6 +218,8 @@
   /* sites e landing pages: mesmos cartões dos planos, em 3 colunas */
   .webplans{grid-template-columns:repeat(3,minmax(0,1fr))}
   .webplans .plan .for{min-height:0}
+  /* serviços avulsos: títulos de uma ou duas linhas alinham o preço */
+  #avulsos .plan h3{min-height:2.4em}
   .flag{position:absolute;top:-13px;left:24px;background:var(--red);color:var(--on-dark);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px}
   .plan-note{font-size:13px;margin:20px 0 0}
   .motto{margin:40px 0 0;font-size:18px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:14px}
@@ -412,6 +414,7 @@
     .service{padding:26px}
     .journey{padding:24px}
     .plan .for{min-height:0}
+    #avulsos .plan h3{min-height:0}
   }
 </style>
 </head>
@@ -670,6 +673,59 @@
   </div>
 </section>
 
+<!-- SERVIÇOS AVULSOS -->
+<!-- TROQUE "R$ ---" pelo preço do calendário de 3 meses e confira as entregas de cada cartão. -->
+<section id="avulsos">
+  <div class="bar" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Serviços avulsos</p>
+        <h2 class="h2">Ainda não é hora de um plano mensal? <span>Comece pelo que faz sentido hoje.</span></h2>
+      </div>
+      <p class="lead">Partes da estratégia contratadas separadamente, para avançar no seu ritmo e evoluir para um plano quando o negócio pedir.</p>
+    </div>
+    <div class="plans">
+      <article class="plan reveal">
+        <p class="kicker">Pagamento único</p>
+        <h3>Bio + estratégia de conteúdo</h3>
+        <p class="price">R$ 600</p>
+        <p class="for">Perfil ajustado e uma direção clara sobre o que publicar e para quem.</p>
+        <ul><li>Otimização da bio e do perfil</li><li>Público e posicionamento</li><li>Linhas editoriais e temas</li><li>Formatos recomendados</li></ul>
+        <p class="goal"><b>Ideal para:</b> organizar a base antes de começar a produzir.</p>
+        <a class="btn btn-outline" data-servico="otimização de bio + estratégia de conteúdo" data-opcao="Serviço avulso (sem plano mensal)" href="#contato">Quero este serviço</a>
+      </article>
+      <article class="plan reveal">
+        <p class="kicker">Pagamento único</p>
+        <h3>Calendário de 3 meses</h3>
+        <p class="price">R$ ---</p>
+        <p class="for">Planejamento estratégico pronto para você publicar com consistência.</p>
+        <ul><li>3 publicações por semana</li><li>3 meses planejados</li><li>Tema, formato e objetivo de cada post</li></ul>
+        <p class="goal"><b>Ideal para:</b> quem tem como produzir, mas precisa de direção.</p>
+        <a class="btn btn-outline" data-servico="calendário de conteúdo de 3 meses" data-opcao="Serviço avulso (sem plano mensal)" href="#contato">Quero este serviço</a>
+      </article>
+      <article class="plan reveal">
+        <p class="kicker">Mensal</p>
+        <h3>Roteiro + edição de vídeos</h3>
+        <p class="price">R$ 400 <small>/ mês</small></p>
+        <p class="for">Vídeos com começo, meio e fim, pensados para prender a atenção.</p>
+        <ul><li>4 roteiros por mês</li><li>Edição dos 4 vídeos</li><li>Formato para Reels e stories</li></ul>
+        <p class="goal"><b>Ideal para:</b> mostrar o dia a dia e os bastidores do negócio.</p>
+        <a class="btn btn-outline" data-servico="roteiro + edição de vídeos" data-opcao="Serviço avulso (sem plano mensal)" href="#contato">Quero este serviço</a>
+      </article>
+      <article class="plan reveal">
+        <p class="kicker">Mensal</p>
+        <h3>Criativos</h3>
+        <p class="price">R$ 240 <small>/ mês</small></p>
+        <p class="for">Peças visuais alinhadas à marca para posts, stories e anúncios.</p>
+        <ul><li>Criação das artes do mês</li><li>Identidade visual da marca</li><li>Formatos para feed e stories</li></ul>
+        <p class="goal"><b>Ideal para:</b> manter a presença com visual profissional.</p>
+        <a class="btn btn-outline" data-servico="elaboração de criativos" data-opcao="Serviço avulso (sem plano mensal)" href="#contato">Quero este serviço</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- SITES E LANDING PAGES -->
 <!-- Preços de lançamento (out/2026). Revisar depois de 3 ou 4 sites entregues. -->
 <section id="sites" class="warm">
@@ -692,7 +748,7 @@
         <p class="for">Página única focada em um produto, serviço ou campanha, feita para transformar visita em contato.</p>
         <ul><li>Página única focada em conversão</li><li>Textos estratégicos</li><li>Botão de WhatsApp e formulário</li><li>Adaptada para celular</li><li>Pronta para receber anúncios</li><li>Publicação no seu domínio</li></ul>
         <p class="goal"><b>Ideal para:</b> lançamentos, campanhas de tráfego pago e captação de contatos.</p>
-        <a class="btn btn-light" data-servico="criação de landing page" href="#contato">Quero uma landing page</a>
+        <a class="btn btn-light" data-servico="criação de landing page" data-opcao="Site ou landing page" href="#contato">Quero uma landing page</a>
       </article>
       <article class="plan reveal">
         <p class="kicker">A casa da sua marca</p>
@@ -702,7 +758,7 @@
         <p class="for">Site completo para apresentar a empresa, os serviços e os diferenciais, e facilitar o contato.</p>
         <ul><li>Seções de apresentação, serviços e contato</li><li>Identidade visual da marca</li><li>Adaptado para celular</li><li>Botão de WhatsApp e formulário</li><li>Otimização básica para o Google (SEO)</li><li>Publicação no seu domínio</li></ul>
         <p class="goal"><b>Ideal para:</b> empresas que querem passar credibilidade e ser encontradas.</p>
-        <a class="btn btn-outline" data-servico="criação de site" href="#contato">Quero um site</a>
+        <a class="btn btn-outline" data-servico="criação de site" data-opcao="Site ou landing page" href="#contato">Quero um site</a>
       </article>
       <article class="plan reveal">
         <p class="kicker">Seu site sempre em dia</p>
@@ -711,7 +767,7 @@
         <p class="for">Acompanhamento contínuo para o site ou a landing page continuar no ar, seguro e atualizado.</p>
         <ul><li>Atualização de textos e imagens</li><li>Pequenos ajustes de layout</li><li>Monitoramento do site no ar</li><li>Suporte via WhatsApp</li></ul>
         <p class="goal"><b>Ideal para:</b> quem não quer se preocupar com a parte técnica.</p>
-        <a class="btn btn-outline" data-servico="manutenção de site" href="#contato">Quero manutenção</a>
+        <a class="btn btn-outline" data-servico="manutenção de site" data-opcao="Site ou landing page" href="#contato">Quero manutenção</a>
       </article>
     </div>
     <p class="plan-note">Domínio e hospedagem são contratados à parte, em nome da sua empresa. Não inclui loja virtual nem sistemas.</p>
@@ -763,6 +819,10 @@
       <details>
         <summary>Qual plano é o ideal para a minha empresa? <span class="plus" aria-hidden="true">+</span></summary>
         <div class="answer"><p>Depende do momento do seu negócio. Organizar a presença: Essencial. Comunicação planejada e consistente: Estratégico. Relacionamento ativo e decisões por dados: Performance. Conteúdo, relacionamento e mídia paga integrados até a conversão: 360º.</p><p>Na conversa inicial indicamos o que faz sentido hoje, sem empurrar o plano maior.</p></div>
+      </details>
+      <details>
+        <summary>Preciso assinar um plano mensal? <span class="plus" aria-hidden="true">+</span></summary>
+        <div class="answer"><p>Não. Se o momento ainda não pede um acompanhamento mensal completo, você pode contratar serviços avulsos: otimização de bio e estratégia de conteúdo, calendário de três meses, roteiro e edição de vídeos ou criativos. Assim você começa no seu ritmo e evolui para um plano quando fizer sentido.</p></div>
       </details>
       <details>
         <summary>E se eu precisar de algo que não está nos planos? <span class="plus" aria-hidden="true">+</span></summary>
@@ -828,6 +888,7 @@
           <option>Plano Estratégico</option>
           <option>Plano Performance</option>
           <option>Plano 360º</option>
+          <option>Serviço avulso (sem plano mensal)</option>
           <option>Site ou landing page</option>
           <option>Serviço complementar (imprensa, tráfego, SEO…)</option>
         </select>
@@ -886,7 +947,7 @@
     document.querySelectorAll('[data-plano]').forEach(function(b){ b.addEventListener('click', function(){ plano = 'no Plano ' + b.getAttribute('data-plano'); sync(); }); });
     document.querySelectorAll('[data-servico]').forEach(function(b){ b.addEventListener('click', function(){
       plano = 'em ' + b.getAttribute('data-servico'); sync();
-      var sel = document.getElementById('f-interesse'); if (sel) sel.value = 'Site ou landing page';
+      var sel = document.getElementById('f-interesse'); if (sel && b.getAttribute('data-opcao')) sel.value = b.getAttribute('data-opcao');
     }); });
     sync();
     // formulário: monta a mensagem e abre o WhatsApp da pessoa escolhida
