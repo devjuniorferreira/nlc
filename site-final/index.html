@@ -375,7 +375,9 @@
   .menu-wa a{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:var(--on-dark);border-radius:var(--radius-sm);padding:14px 12px;font-weight:600;font-size:15px}
   .menu-wa svg{width:20px;height:20px;flex:none}
   .menu-aberto .float{display:none!important}
-  picture{display:contents}
+  /* moldura das fotos em WebP: ocupa o lugar exato que a foto ocupava */
+  picture{display:block}
+  .person-cta picture,.float-options picture{flex:none}
 
   /* cartões reagem ao mouse (só em telas com mouse; no celular nada muda) */
   @media (hover:hover){
