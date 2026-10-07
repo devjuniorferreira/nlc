@@ -51,7 +51,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <!-- @tokens-start -->
 <style>
   :root{
@@ -353,6 +353,30 @@
   nav a.ativo{color:var(--red)}
   nav a.ativo::after{transform:none}
 
+  /* menu do celular */
+  .menu-toggle{display:none;width:44px;height:44px;flex:none;border:0;background:transparent;padding:10px;cursor:pointer;position:relative}
+  .menu-toggle span{position:absolute;left:10px;right:10px;height:2.5px;background:var(--navy);border-radius:2px;transition:transform .35s var(--ease),opacity .2s}
+  .menu-toggle span:nth-child(1){top:14px}
+  .menu-toggle span:nth-child(2){top:21px}
+  .menu-toggle span:nth-child(3){top:28px}
+  .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu-celular{position:fixed;inset:0;z-index:19;background:var(--navy);color:var(--on-dark);padding:108px 28px 32px;overflow-y:auto;display:flex;flex-direction:column;opacity:0;transform:translateY(-12px);transition:opacity .3s ease,transform .35s var(--ease)}
+  .menu-celular[hidden]{display:none}
+  .menu-celular.aberto{opacity:1;transform:none}
+  .menu-links{display:flex;flex-direction:column}
+  .menu-links a{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:22px;font-weight:700;line-height:1.3;opacity:0;transform:translateX(-16px);transition:opacity .4s ease,transform .45s var(--ease),color .2s}
+  .menu-links a::after{content:"›";font-size:26px;font-weight:400;color:var(--red-on-dark)}
+  .menu-links a.ativo{color:var(--red-on-dark)}
+  .menu-celular.aberto .menu-links a{opacity:1;transform:none}
+  .menu-label{margin:28px 0 12px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red-on-dark)}
+  .menu-wa{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .menu-wa a{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:var(--on-dark);border-radius:var(--radius-sm);padding:14px 12px;font-weight:600;font-size:15px}
+  .menu-wa svg{width:20px;height:20px;flex:none}
+  .menu-aberto .float{display:none!important}
+  picture{display:contents}
+
   /* cartões reagem ao mouse (só em telas com mouse; no celular nada muda) */
   @media (hover:hover){
     .plans .plan:hover,.services .service:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(17,46,112,.14)}
@@ -389,7 +413,7 @@
     .duo figure{width:34%;margin:0!important}
     .duo figcaption{border-left-width:2px;padding:4pt 6pt;font-size:8pt}
     .reveal{opacity:1!important;transform:none!important}
-    .progress{display:none!important}
+    .progress,.menu-celular,.menu-toggle{display:none!important}
     .steps li{opacity:1!important}
     summary .plus{display:none}
     details.more>summary,details.compare>summary{display:none}
@@ -444,6 +468,9 @@
   }
   @media (max-width:960px){
     nav{display:none}
+    .menu-toggle{display:block}
+    header .wrap{gap:12px}
+    header .btn{margin-left:auto}
     .wrap{padding:0 28px}
     .hero .wrap,.challenge,.why{grid-template-columns:1fr;gap:48px}
     .duo{max-width:520px}
@@ -464,6 +491,8 @@
     .bar{top:64px;width:6px;height:52px}
     .wrap{padding:0 16px}
     header .wrap{height:72px}
+    .menu-celular{padding:96px 16px 28px}
+    .menu-links a{font-size:20px}
     .brand span{display:none}
     header .btn{padding:10px 14px;font-size:13px}
     .hero{padding-top:36px}
@@ -481,6 +510,9 @@
   }
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<!-- ESTATÍSTICAS (Cloudflare Web Analytics): para ligar, tire as marcas de comentário da linha abaixo
+     e troque SEU_TOKEN pelo código que o Cloudflare mostra em Analytics & Logs > Web Analytics. -->
+<!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "SEU_TOKEN"}'></script> -->
 </head>
 <body>
 <a class="skip" href="#principal">Pular para o conteúdo</a>
@@ -496,8 +528,27 @@
       <a href="#sites">Sites</a>
     </nav>
     <a class="btn btn-navy" href="#contato">Vamos conversar</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-celular" aria-label="Abrir menu"><span></span><span></span><span></span></button>
   </div>
 </header>
+
+<!-- menu do celular (aberto pelo botão ☰ do topo) -->
+<div class="menu-celular" id="menu-celular" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-links">
+    <a href="#solucoes">Soluções</a>
+    <a href="#quem-somos">Quem somos</a>
+    <a href="#processo">Como trabalhamos</a>
+    <a href="#planos">Planos</a>
+    <a href="#avulsos">Serviços avulsos</a>
+    <a href="#sites">Sites e landing pages</a>
+    <a href="#duvidas">Dúvidas</a>
+  </div>
+  <p class="menu-label">Fale com a gente</p>
+  <div class="menu-wa">
+    <a data-wa="5521964970712" data-nome="Natália" href="https://wa.me/5521964970712" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Natália</a>
+    <a data-wa="5521970472718" data-nome="Leandra" href="https://wa.me/5521970472718" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Leandra</a>
+  </div>
+</div>
 
 <main id="principal">
 
@@ -516,8 +567,8 @@
       </div>
     </div>
     <div class="duo">
-      <figure><img src="fotos/natalia.jpg" alt="Natália Carneiro, jornalista e estrategista de comunicação" width="560" height="700"><figcaption>Natália Carneiro<small>Comunicação &amp; estratégia</small></figcaption></figure>
-      <figure><img src="fotos/leandra.jpg" alt="Leandra Novaes, especialista em marketing digital e redes sociais" width="560" height="700"><figcaption>Leandra Novaes<small>Conteúdo &amp; redes sociais</small></figcaption></figure>
+      <figure><picture><source srcset="fotos/natalia.webp" type="image/webp"><img src="fotos/natalia.jpg" alt="Natália Carneiro, jornalista e estrategista de comunicação" width="560" height="700"></picture><figcaption>Natália Carneiro<small>Comunicação &amp; estratégia</small></figcaption></figure>
+      <figure><picture><source srcset="fotos/leandra.webp" type="image/webp"><img src="fotos/leandra.jpg" alt="Leandra Novaes, especialista em marketing digital e redes sociais" width="560" height="700"></picture><figcaption>Leandra Novaes<small>Conteúdo &amp; redes sociais</small></figcaption></figure>
       <div class="caption"><span>Duas visões. Uma direção.</span><p>O seu negócio no centro da estratégia.</p></div>
     </div>
   </div>
@@ -619,7 +670,7 @@
     </div>
     <div class="team">
       <article class="person reveal">
-        <img src="fotos/natalia.jpg" alt="Natália Carneiro" width="560" height="700" loading="lazy">
+        <picture><source srcset="fotos/natalia.webp" type="image/webp"><img src="fotos/natalia.jpg" alt="Natália Carneiro" width="560" height="700" loading="lazy"></picture>
         <div>
           <h3>Natália Carneiro</h3>
           <p class="role">Jornalista · Pós-graduada em Marketing para Projetos Digitais</p>
@@ -627,7 +678,7 @@
         </div>
       </article>
       <article class="person reveal">
-        <img src="fotos/leandra.jpg" alt="Leandra Novaes" width="560" height="700" loading="lazy">
+        <picture><source srcset="fotos/leandra.webp" type="image/webp"><img src="fotos/leandra.jpg" alt="Leandra Novaes" width="560" height="700" loading="lazy"></picture>
         <div>
           <h3>Leandra Novaes</h3>
           <p class="role">Especialista em Marketing Digital e Redes Sociais</p>
@@ -921,13 +972,13 @@
     <p class="lead">Sua empresa não precisa estar em todos os lugares. Precisa estar nos lugares certos, falando com as pessoas certas. A estratégia começa com uma boa conversa.</p>
     <div class="people">
       <a class="person-cta" data-wa="5521964970712" data-nome="Natália" href="https://wa.me/5521964970712" target="_blank" rel="noopener">
-        <img src="fotos/natalia.jpg" alt="" width="60" height="60" loading="lazy">
+        <picture><source srcset="fotos/natalia.webp" type="image/webp"><img src="fotos/natalia.jpg" alt="" width="60" height="60" loading="lazy"></picture>
         <div><b>Natália Carneiro</b><small>(21) 96497-0712</small></div>
         <span class="wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></span>
         <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Conversar pelo WhatsApp</span>
       </a>
       <a class="person-cta" data-wa="5521970472718" data-nome="Leandra" href="https://wa.me/5521970472718" target="_blank" rel="noopener">
-        <img src="fotos/leandra.jpg" alt="" width="60" height="60" loading="lazy">
+        <picture><source srcset="fotos/leandra.webp" type="image/webp"><img src="fotos/leandra.jpg" alt="" width="60" height="60" loading="lazy"></picture>
         <div><b>Leandra Novaes</b><small>(21) 97047-2718</small></div>
         <span class="wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></span>
         <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Conversar pelo WhatsApp</span>
@@ -980,8 +1031,8 @@
 <!-- botão flutuante de WhatsApp -->
 <div class="float" id="float" hidden>
   <div class="float-options" id="float-options">
-    <a data-wa="5521964970712" data-nome="Natália" href="https://wa.me/5521964970712" target="_blank" rel="noopener"><img src="fotos/natalia.jpg" alt="" width="32" height="32" loading="lazy">Falar com a Natália</a>
-    <a data-wa="5521970472718" data-nome="Leandra" href="https://wa.me/5521970472718" target="_blank" rel="noopener"><img src="fotos/leandra.jpg" alt="" width="32" height="32" loading="lazy">Falar com a Leandra</a>
+    <a data-wa="5521964970712" data-nome="Natália" href="https://wa.me/5521964970712" target="_blank" rel="noopener"><picture><source srcset="fotos/natalia.webp" type="image/webp"><img src="fotos/natalia.jpg" alt="" width="32" height="32" loading="lazy"></picture>Falar com a Natália</a>
+    <a data-wa="5521970472718" data-nome="Leandra" href="https://wa.me/5521970472718" target="_blank" rel="noopener"><picture><source srcset="fotos/leandra.webp" type="image/webp"><img src="fotos/leandra.jpg" alt="" width="32" height="32" loading="lazy"></picture>Falar com a Leandra</a>
   </div>
   <button class="float-toggle" id="float-toggle" type="button" aria-expanded="false" aria-controls="float-options">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
@@ -1064,6 +1115,30 @@
     var header = document.querySelector('header');
     function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    // menu do celular: abre em tela cheia, fecha no X, num link, no Esc ou se a tela crescer
+    var menu = document.getElementById('menu-celular'), menuBtn = document.getElementById('menu-toggle');
+    function abreMenu(abrir){
+      if (abrir === (menuBtn.getAttribute('aria-expanded') === 'true')) return;
+      menuBtn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+      document.documentElement.classList.toggle('menu-aberto', abrir);
+      document.documentElement.style.overflow = abrir ? 'hidden' : '';
+      if (abrir) {
+        menu.hidden = false;
+        menu.querySelectorAll('.menu-links a').forEach(function(a, i){ a.style.transitionDelay = (80 + i * 45) + 'ms'; });
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ menu.classList.add('aberto'); }); });
+        setTimeout(function(){ var p = menu.querySelector('a'); if (p) p.focus({ preventScroll: true }); }, 250);
+      } else {
+        menu.classList.remove('aberto');
+        menu.querySelectorAll('.menu-links a').forEach(function(a){ a.style.transitionDelay = ''; });
+        setTimeout(function(){ if (menuBtn.getAttribute('aria-expanded') === 'false') menu.hidden = true; }, 350);
+      }
+    }
+    menuBtn.addEventListener('click', function(){ abreMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+    menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ var foco = a.getAttribute('href').charAt(0) === '#'; abreMenu(false); if (!foco) menuBtn.focus(); }); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { abreMenu(false); menuBtn.focus(); } });
+    window.addEventListener('resize', function(){ if (window.innerWidth > 960) abreMenu(false); }, { passive: true });
+
     var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // listas e grades: cada item entra sozinho, em vez do bloco inteiro
@@ -1086,7 +1161,7 @@
     // barra de leitura, menu ativo e linha do tempo do processo acompanham a rolagem
     var barra = document.createElement('div'); barra.className = 'progress'; barra.setAttribute('aria-hidden', 'true');
     document.body.appendChild(barra);
-    var links = Array.prototype.map.call(document.querySelectorAll('nav a[href^="#"]'), function(a){
+    var links = Array.prototype.map.call(document.querySelectorAll('nav a[href^="#"], .menu-links a'), function(a){
       return { a: a, s: document.querySelector(a.getAttribute('href')) };
     }).filter(function(l){ return l.s; });
     var passos = Array.prototype.slice.call(document.querySelectorAll('.steps li'));
