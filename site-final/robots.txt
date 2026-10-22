@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Endereço provisório: troque pelo domínio próprio quando tiverem.
-Sitemap: https://nlc-comunicacao.dev-juniorferreira.workers.dev/sitemap.xml
+# Endereço do site.
+Sitemap: https://nlccomunicacao.com.br/sitemap.xml
