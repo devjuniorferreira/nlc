@@ -37,4 +37,8 @@ Depois, abra http://localhost:8766 no navegador.
 - `site-final/`: o site que vai para o ar.
 - `imagens/`: os prints deste README. Ficam fora do `site-final`, então não vão para o ar.
 
+## Autorização e direitos
+
+O código está público com autorização da NLC Assessoria de Comunicação, prevista em contrato, para divulgar o trabalho do desenvolvedor, Junior Ferreira. A marca, os textos e as fotos são da NLC e não podem ser usados em outros sites.
+
 [GitHub](https://github.com/devjuniorferreira) · [LinkedIn](https://www.linkedin.com/in/devjuniorferreira)
